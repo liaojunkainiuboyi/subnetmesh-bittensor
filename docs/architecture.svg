@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-label="SubnetMesh AI Architecture Diagram">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#05070E"/>
+      <stop offset="55%" stop-color="#0A0F1F"/>
+      <stop offset="100%" stop-color="#05070E"/>
+    </linearGradient>
+    <linearGradient id="violetMint" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#00F0B5"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111A33"/>
+      <stop offset="100%" stop-color="#0A1022"/>
+    </linearGradient>
+    <marker id="arrowMint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00F0B5"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A78BFA"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="720" fill="url(#bgGrad)"/>
+  <g stroke="#8B5CF6" stroke-opacity="0.07" stroke-width="1">
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="240" x2="1200" y2="240"/>
+    <line x1="0" y1="360" x2="1200" y2="360"/>
+    <line x1="0" y1="480" x2="1200" y2="480"/>
+    <line x1="0" y1="600" x2="1200" y2="600"/>
+    <line x1="200" y1="0" x2="200" y2="720"/>
+    <line x1="400" y1="0" x2="400" y2="720"/>
+    <line x1="600" y1="0" x2="600" y2="720"/>
+    <line x1="800" y1="0" x2="800" y2="720"/>
+    <line x1="1000" y1="0" x2="1000" y2="720"/>
+  </g>
+
+  <!-- Title Banner -->
+  <rect x="36" y="26" width="1128" height="72" rx="14" fill="#0D1429" stroke="#8B5CF6" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="52" y="42" width="40" height="40" rx="9" fill="url(#violetMint)"/>
+  <text x="72" y="68" text-anchor="middle" font-family="Consolas, monospace" font-size="16" font-weight="800" fill="#05070E">SM</text>
+  <text x="108" y="59" font-family="Segoe UI, system-ui, sans-serif" font-size="22" font-weight="800" fill="#F8FAFC">SubnetMesh AI — Multi-Subnet Decentralized AI Router &amp; Consensus Shield</text>
+  <text x="108" y="81" font-family="Consolas, monospace" font-size="12.5" fill="#00F0B5">2026 BITTENSOR GLOBAL HACKATHON · TRACK 3 (BUILD WITH BITTENSOR SUBNETS) · ZERO PIP DEPS · LIVE FINNEY RPC</text>
+
+  <!-- Layer 1: User / Client Layer -->
+  <rect x="36" y="124" width="275" height="236" rx="14" fill="url(#cardGrad)" stroke="#8B5CF6" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="56" y="152" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#A78BFA">01 · CLIENT &amp; APP LAYER</text>
+  <text x="56" y="176" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">AI App / User / CLI</text>
+
+  <rect x="54" y="192" width="239" height="42" rx="8" fill="#070B17" stroke="#8B5CF6" stroke-opacity="0.35"/>
+  <text x="66" y="210" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#E2E8F0">Standalone 4-Tab Web App</text>
+  <text x="66" y="226" font-family="Consolas, monospace" font-size="10.5" fill="#94A3B8">Pareto Canvas · Consensus · Finney</text>
+
+  <rect x="54" y="244" width="239" height="42" rx="8" fill="#070B17" stroke="#00F0B5" stroke-opacity="0.35"/>
+  <text x="66" y="262" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#E2E8F0">Pure-Python Stdlib CLI</text>
+  <text x="66" y="278" font-family="Consolas, monospace" font-size="10.5" fill="#00F0B5">subnetmesh.py route / verify-receipt</text>
+
+  <rect x="54" y="296" width="239" height="46" rx="8" fill="#070B17" stroke="#FBBF24" stroke-opacity="0.35"/>
+  <text x="66" y="315" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#FDE68A">Optional RAM-Only BYOK</text>
+  <text x="66" y="331" font-family="Consolas, monospace" font-size="10.5" fill="#94A3B8">OpenAI-compatible Chutes / Targon</text>
+
+  <!-- Layer 2: Live Finney Telemetry Engine -->
+  <rect x="36" y="388" width="275" height="296" rx="14" fill="url(#cardGrad)" stroke="#00F0B5" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="56" y="416" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#00F0B5">02 · LIVE FINNEY TELEMETRY</text>
+  <text x="56" y="440" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">Subtensor RPC Decoder</text>
+  <text x="56" y="460" font-family="Consolas, monospace" font-size="10.5" fill="#94A3B8">entrypoint-finney.opentensor.ai:443</text>
+
+  <rect x="54" y="476" width="239" height="60" rx="8" fill="#070B17" stroke="#00F0B5" stroke-opacity="0.3"/>
+  <text x="66" y="495" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#00F0B5">Pure Twox128 + SCALE</text>
+  <text x="66" y="512" font-family="Consolas, monospace" font-size="10" fill="#CBD5E1">Python xxHash64 &amp; JS BigInt</text>
+  <text x="66" y="527" font-family="Consolas, monospace" font-size="10" fill="#94A3B8">Single Batch JSON-RPC / WSS</text>
+
+  <rect x="54" y="548" width="239" height="118" rx="8" fill="#070B17" stroke="#8B5CF6" stroke-opacity="0.3"/>
+  <text x="66" y="568" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#DDD6FE">Decoded On-Chain Storage:</text>
+  <text x="66" y="586" font-family="Consolas, monospace" font-size="10.5" fill="#CBD5E1">• SubnetTAO (u64 RAO → τ)</text>
+  <text x="66" y="603" font-family="Consolas, monospace" font-size="10.5" fill="#CBD5E1">• SubnetAlphaIn / Out (Spot τ/α)</text>
+  <text x="66" y="620" font-family="Consolas, monospace" font-size="10.5" fill="#CBD5E1">• SubnetworkN / MaxAllowedUids</text>
+  <text x="66" y="637" font-family="Consolas, monospace" font-size="10.5" fill="#CBD5E1">• SubnetVolume, Tempo, BlockHash</text>
+  <text x="66" y="655" font-family="Consolas, monospace" font-size="10" fill="#00F0B5">Verified Block #9,777,071 (143 SNs)</text>
+
+  <!-- Layer 3: Multi-Subnet Pareto Router Core -->
+  <rect x="356" y="124" width="388" height="260" rx="14" fill="url(#cardGrad)" stroke="#8B5CF6" stroke-width="1.8"/>
+  <text x="376" y="152" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#A78BFA">03 · MULTI-SUBNET PARETO ROUTER</text>
+  <text x="376" y="176" font-family="Segoe UI, system-ui, sans-serif" font-size="17" font-weight="800" fill="#F8FAFC">Economic &amp; SLA Routing Engine</text>
+
+  <rect x="374" y="192" width="170" height="74" rx="9" fill="#070B17" stroke="#8B5CF6" stroke-opacity="0.4"/>
+  <text x="386" y="212" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#F8FAFC">Task Classifier</text>
+  <text x="386" y="230" font-family="Consolas, monospace" font-size="10" fill="#CBD5E1">Audit · Vision · Quant</text>
+  <text x="386" y="245" font-family="Consolas, monospace" font-size="10" fill="#CBD5E1">Batch · Fast LLM</text>
+  <text x="386" y="259" font-family="Consolas, monospace" font-size="9.5" fill="#00F0B5">Deterministic Affinity Map</text>
+
+  <rect x="556" y="192" width="170" height="74" rx="9" fill="#070B17" stroke="#00F0B5" stroke-opacity="0.4"/>
+  <text x="568" y="212" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#F8FAFC">3 Routing Modes</text>
+  <text x="568" y="230" font-family="Consolas, monospace" font-size="10" fill="#00F0B5">• Balanced Pareto</text>
+  <text x="568" y="245" font-family="Consolas, monospace" font-size="10" fill="#FBBF24">• Lowest Cost (SN-64)</text>
+  <text x="568" y="259" font-family="Consolas, monospace" font-size="10" fill="#A78BFA">• 3-Subnet Consensus</text>
+
+  <rect x="374" y="278" width="352" height="90" rx="9" fill="#070B17" stroke="#00F0B5" stroke-opacity="0.35"/>
+  <text x="386" y="298" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#F8FAFC">Live Pareto Frontier &amp; Failover Waterfall</text>
+  <text x="386" y="317" font-family="Consolas, monospace" font-size="10.5" fill="#CBD5E1">• Non-dominated (Cost $/1M, Latency ms, Quality × Fit)</text>
+  <text x="386" y="334" font-family="Consolas, monospace" font-size="10.5" fill="#CBD5E1">• Automatic circuit-breaker bypass on degraded subnets</text>
+  <text x="386" y="351" font-family="Consolas, monospace" font-size="10.5" fill="#00F0B5">• 85–97% savings vs GPT-4o / Claude / o3-tier APIs</text>
+
+  <!-- Layer 4: Multi-Subnet Consensus & Hallucination Shield -->
+  <rect x="356" y="410" width="388" height="274" rx="14" fill="url(#cardGrad)" stroke="#00F0B5" stroke-width="1.8"/>
+  <text x="376" y="438" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#00F0B5">04 · CONSENSUS &amp; HALLUCINATION SHIELD</text>
+  <text x="376" y="462" font-family="Segoe UI, system-ui, sans-serif" font-size="17" font-weight="800" fill="#F8FAFC">Cross-Subnet Verifier &amp; Receipt</text>
+
+  <rect x="374" y="478" width="352" height="78" rx="9" fill="#070B17" stroke="#8B5CF6" stroke-opacity="0.4"/>
+  <text x="386" y="497" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#F8FAFC">Multi-Signal Pairwise Agreement Scorer</text>
+  <text x="386" y="516" font-family="Consolas, monospace" font-size="10.5" fill="#CBD5E1">35% Shingle Jaccard + 35% Numeric Fact Tolerance</text>
+  <text x="386" y="533" font-family="Consolas, monospace" font-size="10.5" fill="#CBD5E1">+ 30% Verdict Polarity Alignment (Contradiction Cap)</text>
+  <text x="386" y="549" font-family="Consolas, monospace" font-size="10" fill="#FB7185">Quarantines rogue/hallucinating outliers (&lt;55% peer match)</text>
+
+  <rect x="374" y="568" width="352" height="100" rx="9" fill="#070B17" stroke="#00F0B5" stroke-opacity="0.5"/>
+  <text x="386" y="588" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#00F0B5">SHA-256 Verifiable Inference Receipt</text>
+  <text x="386" y="607" font-family="Consolas, monospace" font-size="10.5" fill="#CBD5E1">• Prompt SHA-256 + Final Synthesized Output SHA-256</text>
+  <text x="386" y="624" font-family="Consolas, monospace" font-size="10.5" fill="#CBD5E1">• Finney Block Height + Finalized Hash Anchor</text>
+  <text x="386" y="641" font-family="Consolas, monospace" font-size="10.5" fill="#CBD5E1">• Per-Subnet Attestations &amp; Outlier Quarantine List</text>
+  <text x="386" y="658" font-family="Consolas, monospace" font-size="10" fill="#A78BFA">Tamper-proof: 5/5 checks fail if 1 byte is altered</text>
+
+  <!-- Layer 5: Live Active Bittensor Subnets -->
+  <rect x="790" y="124" width="374" height="560" rx="14" fill="url(#cardGrad)" stroke="url(#violetMint)" stroke-width="1.8"/>
+  <text x="810" y="152" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#00F0B5">05 · ACTIVE BITTENSOR SUBNETS</text>
+  <text x="810" y="176" font-family="Segoe UI, system-ui, sans-serif" font-size="16.5" font-weight="800" fill="#F8FAFC">Live Finney Subnet Mesh (455.8k τ)</text>
+
+  <!-- SN-1 -->
+  <rect x="810" y="194" width="334" height="82" rx="10" fill="#070B17" stroke="#8B5CF6" stroke-width="1.4"/>
+  <text x="824" y="216" font-family="Consolas, monospace" font-size="13" font-weight="800" fill="#A78BFA">SN-1 · APEX</text>
+  <text x="1130" y="216" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#00F0B5">19,977 τ · 256 UIDs</text>
+  <text x="824" y="236" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">Deep Reasoning &amp; Smart Contract Audit</text>
+  <text x="824" y="256" font-family="Consolas, monospace" font-size="10.5" fill="#94A3B8">Spot: 0.004996 τ/α · Quality Tier 96 · $1.35/1M</text>
+
+  <!-- SN-4 -->
+  <rect x="810" y="288" width="334" height="82" rx="10" fill="#070B17" stroke="#00F0B5" stroke-width="1.4"/>
+  <text x="824" y="310" font-family="Consolas, monospace" font-size="13" font-weight="800" fill="#00F0B5">SN-4 · TARGON</text>
+  <text x="1130" y="310" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#00F0B5">133,001 τ · 256 UIDs</text>
+  <text x="824" y="330" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">Ultra-Fast Verified LLM Inference</text>
+  <text x="824" y="350" font-family="Consolas, monospace" font-size="10.5" fill="#94A3B8">Spot: 0.048912 τ/α · 177ms SLA · $0.60/1M</text>
+
+  <!-- SN-8 -->
+  <rect x="810" y="382" width="334" height="82" rx="10" fill="#070B17" stroke="#38BDF8" stroke-width="1.4"/>
+  <text x="824" y="404" font-family="Consolas, monospace" font-size="13" font-weight="800" fill="#38BDF8">SN-8 · PTN (TAOSHI)</text>
+  <text x="1130" y="404" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#00F0B5">95,851 τ · 256 UIDs</text>
+  <text x="824" y="424" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">Quantitative &amp; Macro Market Signals</text>
+  <text x="824" y="444" font-family="Consolas, monospace" font-size="10.5" fill="#94A3B8">Spot: 0.038159 τ/α · 308ms SLA · $0.97/1M</text>
+
+  <!-- SN-19 -->
+  <rect x="810" y="476" width="334" height="82" rx="10" fill="#070B17" stroke="#F472B6" stroke-width="1.4"/>
+  <text x="824" y="498" font-family="Consolas, monospace" font-size="13" font-weight="800" fill="#F472B6">SN-19 · NINETEEN</text>
+  <text x="1130" y="498" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#00F0B5">27,702 τ · 256 UIDs</text>
+  <text x="824" y="518" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">Vision &amp; Multimodal Medical/OCR Triage</text>
+  <text x="824" y="538" font-family="Consolas, monospace" font-size="10.5" fill="#94A3B8">Spot: 0.007095 τ/α · 449ms SLA · $0.82/1M</text>
+
+  <!-- SN-64 -->
+  <rect x="810" y="570" width="334" height="88" rx="10" fill="#070B17" stroke="#FBBF24" stroke-width="1.4"/>
+  <text x="824" y="592" font-family="Consolas, monospace" font-size="13" font-weight="800" fill="#FBBF24">SN-64 · CHUTES</text>
+  <text x="1130" y="592" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#00F0B5">179,278 τ · 256 UIDs</text>
+  <text x="824" y="612" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">Serverless GPU &amp; Open-Weight Batch</text>
+  <text x="824" y="632" font-family="Consolas, monospace" font-size="10.5" fill="#94A3B8">Spot: 0.055207 τ/α · Deepest Stake · $0.25/1M</text>
+  <text x="824" y="648" font-family="Consolas, monospace" font-size="9.5" fill="#FDE68A">OpenAI-compatible BYOK gateway supported</text>
+
+  <!-- Connecting Arrows -->
+  <line x1="311" y1="226" x2="352" y2="226" stroke="#A78BFA" stroke-width="2.2" marker-end="url(#arrowViolet)"/>
+  <path d="M 311 520 L 334 520 L 334 322 L 352 322" fill="none" stroke="#00F0B5" stroke-width="2.2" marker-end="url(#arrowMint)"/>
+  <line x1="550" y1="384" x2="550" y2="406" stroke="#00F0B5" stroke-width="2.2" marker-end="url(#arrowMint)"/>
+  <line x1="744" y1="260" x2="786" y2="260" stroke="#A78BFA" stroke-width="2.2" marker-end="url(#arrowViolet)"/>
+  <line x1="786" y1="535" x2="748" y2="535" stroke="#00F0B5" stroke-width="2.2" marker-end="url(#arrowMint)"/>
+
+  <!-- Footer -->
+  <text x="600" y="706" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#64748B">SubnetMesh AI · MIT License · Pure Python Stdlib + Vanilla ES6/Canvas · Live Finney Block Anchor #9,777,071</text>
+</svg>

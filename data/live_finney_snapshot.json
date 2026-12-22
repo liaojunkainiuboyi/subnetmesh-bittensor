@@ -1,0 +1,277 @@
+{
+  "schema_version": "subnetmesh-catalog-v1",
+  "telemetry_source": "LIVE_FINNEY_SUBTENSOR_RPC",
+  "rpc_endpoint": "https://entrypoint-finney.opentensor.ai:443",
+  "rpc_latency_ms": 1245.0,
+  "fetched_at_utc": "2026-12-22T08:48:31Z",
+  "chain": {
+    "network": "Bittensor Finney Mainnet",
+    "block_number": 9777071,
+    "finalized_hash": "0x19f75d12c51c41177d53eea6388ed69ffaeee140ff4b3af49af0536787042b46",
+    "parent_hash": "0xec05c1c208e88a331e1eea2166b9983a889201878f3f48aeac21e8e47cc7a24b",
+    "state_root": "0xff5cdf8c85dfaa89c5bb22c517a8e6fe801006634a8bdaa315f2c88617d06cb4",
+    "spec_name": "node-subtensor",
+    "spec_version": 601,
+    "total_networks": 143
+  },
+  "summary": {
+    "tracked_subnet_count": 5,
+    "tracked_netuids": [
+      1,
+      4,
+      8,
+      19,
+      64
+    ],
+    "total_tracked_tao": 455809.1165,
+    "total_active_uids": 1280
+  },
+  "subnets": [
+    {
+      "netuid": 1,
+      "code": "SN-1",
+      "name": "Apex",
+      "category": "Deep Reasoning & Audit",
+      "tagline": "Multi-step reasoning, smart-contract security auditing & adversarial critique",
+      "modalities": [
+        "text",
+        "code",
+        "security-audit",
+        "reasoning"
+      ],
+      "strengths": [
+        "multi-step reasoning",
+        "smart contract audit",
+        "formal verification",
+        "complex synthesis",
+        "policy compliance"
+      ],
+      "color": "#8B5CF6",
+      "default_gateway": "https://api.apex.subnet1.example/v1/chat/completions",
+      "quality_tier": 96,
+      "centralized_benchmark": {
+        "name": "Frontier Reasoning API (o3/Opus tier)",
+        "cost_per_1m_usd": 15.0
+      },
+      "onchain": {
+        "subnet_tao_rao": 19977358418865,
+        "subnet_tao": 19977.3584,
+        "subnet_alpha_in_rao": 3998541184504391,
+        "subnet_alpha_in": 3998541.1845,
+        "subnet_alpha_out_rao": 2623878051958791,
+        "subnet_alpha_out": 2623878.052,
+        "alpha_spot_price_tao": 0.004996,
+        "subnetwork_n": 256,
+        "max_allowed_uids": 256,
+        "utilization_ratio": 1.0,
+        "subnet_volume_rao": 870411905833226,
+        "subnet_volume_tao": 870411.91,
+        "tempo_blocks": 99,
+        "state_fingerprint": "d4f85025570a14a7"
+      },
+      "routing_metrics": {
+        "economic_depth_score": 86.81,
+        "calibrated_latency_ms": 590,
+        "reliability_sla_pct": 99.74,
+        "est_cost_per_1m_usd": 1.354
+      }
+    },
+    {
+      "netuid": 4,
+      "code": "SN-4",
+      "name": "Targon",
+      "category": "Ultra-Fast Verified LLM",
+      "tagline": "High-throughput verified LLM serving with sub-250ms TTFT & massive stake liquidity",
+      "modalities": [
+        "text",
+        "code",
+        "streaming",
+        "reasoning"
+      ],
+      "strengths": [
+        "low-latency chat",
+        "verified llm inference",
+        "code generation",
+        "rag synthesis",
+        "real-time agents"
+      ],
+      "color": "#00F0B5",
+      "default_gateway": "https://api.targon.com/v1/chat/completions",
+      "quality_tier": 91,
+      "centralized_benchmark": {
+        "name": "GPT-4o / Sonnet Frontier API",
+        "cost_per_1m_usd": 7.5
+      },
+      "onchain": {
+        "subnet_tao_rao": 133000878262804,
+        "subnet_tao": 133000.8783,
+        "subnet_alpha_in_rao": 2719160410339355,
+        "subnet_alpha_in": 2719160.4103,
+        "subnet_alpha_out_rao": 4286164517666061,
+        "subnet_alpha_out": 4286164.5177,
+        "alpha_spot_price_tao": 0.048912,
+        "subnetwork_n": 256,
+        "max_allowed_uids": 256,
+        "utilization_ratio": 1.0,
+        "subnet_volume_rao": 2601803931945698,
+        "subnet_volume_tao": 2601803.93,
+        "tempo_blocks": 360,
+        "state_fingerprint": "1373b6360acf0e71"
+      },
+      "routing_metrics": {
+        "economic_depth_score": 95.79,
+        "calibrated_latency_ms": 177,
+        "reliability_sla_pct": 99.85,
+        "est_cost_per_1m_usd": 0.598
+      }
+    },
+    {
+      "netuid": 8,
+      "code": "SN-8",
+      "name": "PTN (Taoshi)",
+      "category": "Quantitative Market Signals",
+      "tagline": "Decentralized ensemble alpha, macro regime detection & quantitative risk signals",
+      "modalities": [
+        "text",
+        "quant",
+        "timeseries",
+        "risk-scoring"
+      ],
+      "strengths": [
+        "macro market signals",
+        "crypto & fx forecasting",
+        "portfolio risk assessment",
+        "volatility regime detection",
+        "defi yield analysis"
+      ],
+      "color": "#38BDF8",
+      "default_gateway": "https://api.taoshi.io/v1/signals",
+      "quality_tier": 93,
+      "centralized_benchmark": {
+        "name": "Institutional Quant Signal API",
+        "cost_per_1m_usd": 12.0
+      },
+      "onchain": {
+        "subnet_tao_rao": 95850747541110,
+        "subnet_tao": 95850.7475,
+        "subnet_alpha_in_rao": 2511886362375225,
+        "subnet_alpha_in": 2511886.3624,
+        "subnet_alpha_out_rao": 4324684737229113,
+        "subnet_alpha_out": 4324684.7372,
+        "alpha_spot_price_tao": 0.038159,
+        "subnetwork_n": 256,
+        "max_allowed_uids": 256,
+        "utilization_ratio": 1.0,
+        "subnet_volume_rao": 1646813357105184,
+        "subnet_volume_tao": 1646813.36,
+        "tempo_blocks": 360,
+        "state_fingerprint": "70d8f4fbea8794f0"
+      },
+      "routing_metrics": {
+        "economic_depth_score": 93.91,
+        "calibrated_latency_ms": 308,
+        "reliability_sla_pct": 99.82,
+        "est_cost_per_1m_usd": 0.974
+      }
+    },
+    {
+      "netuid": 19,
+      "code": "SN-19",
+      "name": "Nineteen",
+      "category": "Vision & Multimodal Inference",
+      "tagline": "High-speed decentralized vision-language & multimodal inference subnet",
+      "modalities": [
+        "vision",
+        "image",
+        "multimodal",
+        "text"
+      ],
+      "strengths": [
+        "medical image triage",
+        "document ocr & charts",
+        "visual inspection",
+        "multimodal reasoning",
+        "image generation"
+      ],
+      "color": "#F472B6",
+      "default_gateway": "https://api.nineteen.ai/v1/chat/completions",
+      "quality_tier": 90,
+      "centralized_benchmark": {
+        "name": "Centralized Vision-LLM API",
+        "cost_per_1m_usd": 9.0
+      },
+      "onchain": {
+        "subnet_tao_rao": 27701957947772,
+        "subnet_tao": 27701.9579,
+        "subnet_alpha_in_rao": 3904217294154998,
+        "subnet_alpha_in": 3904217.2942,
+        "subnet_alpha_out_rao": 2857085013430069,
+        "subnet_alpha_out": 2857085.0134,
+        "alpha_spot_price_tao": 0.007095,
+        "subnetwork_n": 256,
+        "max_allowed_uids": 256,
+        "utilization_ratio": 1.0,
+        "subnet_volume_rao": 1717403674137283,
+        "subnet_volume_tao": 1717403.67,
+        "tempo_blocks": 7200,
+        "state_fingerprint": "675ec976dc06a064"
+      },
+      "routing_metrics": {
+        "economic_depth_score": 88.96,
+        "calibrated_latency_ms": 449,
+        "reliability_sla_pct": 99.76,
+        "est_cost_per_1m_usd": 0.824
+      }
+    },
+    {
+      "netuid": 64,
+      "code": "SN-64",
+      "name": "Chutes",
+      "category": "Serverless GPU Compute",
+      "tagline": "Permissionless serverless GPU inference \u2014 deepest TAO liquidity & lowest cost/1M tokens",
+      "modalities": [
+        "text",
+        "code",
+        "batch",
+        "multimodal",
+        "open-weights"
+      ],
+      "strengths": [
+        "batch summarization",
+        "ultra-low-cost open weights",
+        "serverless gpu bursts",
+        "high-volume extraction",
+        "openai-compatible inference"
+      ],
+      "color": "#FBBF24",
+      "default_gateway": "https://llm.chutes.ai/v1/chat/completions",
+      "quality_tier": 89,
+      "centralized_benchmark": {
+        "name": "Managed Cloud GPU / GPT-4o API",
+        "cost_per_1m_usd": 7.5
+      },
+      "onchain": {
+        "subnet_tao_rao": 179278174355879,
+        "subnet_tao": 179278.1744,
+        "subnet_alpha_in_rao": 3247405074434438,
+        "subnet_alpha_in": 3247405.0744,
+        "subnet_alpha_out_rao": 3740209163309755,
+        "subnet_alpha_out": 3740209.1633,
+        "alpha_spot_price_tao": 0.055207,
+        "subnetwork_n": 256,
+        "max_allowed_uids": 256,
+        "utilization_ratio": 1.0,
+        "subnet_volume_rao": 5276253214886107,
+        "subnet_volume_tao": 5276253.21,
+        "tempo_blocks": 360,
+        "state_fingerprint": "2170931c04f2da08"
+      },
+      "routing_metrics": {
+        "economic_depth_score": 97.87,
+        "calibrated_latency_ms": 231,
+        "reliability_sla_pct": 99.87,
+        "est_cost_per_1m_usd": 0.249
+      }
+    }
+  ]
+}

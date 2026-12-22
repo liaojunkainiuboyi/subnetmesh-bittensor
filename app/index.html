@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SubnetMesh AI — Multi-Subnet Bittensor Router &amp; Verifiable Consensus Engine</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">SM</div>
+      <div>
+        <div class="brand-title">
+          SubnetMesh AI
+          <span class="track-badge">BITTENSOR HACKATHON · TRACK 3</span>
+        </div>
+        <div class="brand-sub">Multi-Subnet Decentralized AI Router &amp; Verifiable Consensus Shield (SN-1 · SN-4 · SN-8 · SN-19 · SN-64)</div>
+      </div>
+    </div>
+
+    <div class="provenance-bar">
+      <span id="pill-telemetry" class="prov-pill pill-snapshot">VERIFIED FINNEY SNAPSHOT</span>
+      <span id="pill-inference" class="prov-pill pill-sim">SIMULATED INFERENCE / OPTIONAL BYOK</span>
+      <span id="pill-block" class="prov-pill">Finney #9,777,071</span>
+      <button id="btn-refresh-finney" class="btn btn-primary" type="button">↻ Refresh Live Finney</button>
+    </div>
+  </header>
+
+  <nav class="nav-strip" aria-label="SubnetMesh Workspace Tabs">
+    <button class="nav-tab active" data-tab="router" type="button"><span class="tab-num">01</span> Multi-Subnet AI Router Studio</button>
+    <button class="nav-tab" data-tab="consensus" type="button"><span class="tab-num">02</span> Consensus &amp; Hallucination Shield</button>
+    <button class="nav-tab" data-tab="marketplace" type="button"><span class="tab-num">03</span> Live Finney Subnet Economics</button>
+    <button class="nav-tab" data-tab="byok" type="button"><span class="tab-num">04</span> BYOK Live Connector &amp; SDK</button>
+  </nav>
+
+  <main class="main-wrap">
+    <!-- =================================================================== -->
+    <!-- TAB 1: MULTI-SUBNET AI ROUTER STUDIO                                -->
+    <!-- =================================================================== -->
+    <section id="tab-router" class="tab-panel active">
+      <div class="grid-2">
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Task Workload &amp; Multi-Subnet Routing Controls</h2>
+              <span class="tag tag-violet">LIVE ON-CHAIN PARETO ENGINE</span>
+            </div>
+
+            <label class="control-label" for="task-input">Enter AI Workload or Select 1-Click Track 3 Demo Preset</label>
+            <textarea id="task-input" class="textarea-input" rows="2" placeholder="Describe your AI task (audit, vision triage, macro quant signal, batch summarization)..."></textarea>
+
+            <div class="preset-row">
+              <button class="preset-btn active" data-preset="audit" type="button">🛡 DeFi Smart Contract Audit</button>
+              <button class="preset-btn" data-preset="medical" type="button">🩺 Multimodal Medical Image Triage</button>
+              <button class="preset-btn" data-preset="macro" type="button">📈 Real-Time Macro Market Signal</button>
+              <button class="preset-btn" data-preset="batch" type="button">⚡ Low-Cost Batch Summarization</button>
+              <button class="preset-btn" data-preset="agent" type="button">🤖 Real-Time Coding Agent</button>
+            </div>
+
+            <div class="controls-split">
+              <div>
+                <span class="control-label">Routing Optimization Mode</span>
+                <div class="mode-group">
+                  <button class="mode-btn active" data-mode="balanced" type="button">Balanced Pareto</button>
+                  <button class="mode-btn" data-mode="cost" type="button">Lowest Cost</button>
+                  <button class="mode-btn" data-mode="consensus" type="button">Consensus Verified</button>
+                </div>
+              </div>
+              <div>
+                <span class="control-label">Simulate Subnet Outage (Failover Test)</span>
+                <div class="degrade-row">
+                  <button class="degrade-chip" data-netuid="1" type="button">SN-1 Apex</button>
+                  <button class="degrade-chip" data-netuid="4" type="button">SN-4 Targon</button>
+                  <button class="degrade-chip" data-netuid="8" type="button">SN-8 PTN</button>
+                  <button class="degrade-chip" data-netuid="19" type="button">SN-19 Nineteen</button>
+                  <button class="degrade-chip" data-netuid="64" type="button">SN-64 Chutes</button>
+                </div>
+              </div>
+            </div>
+            <div id="router-error" class="error-banner"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Ranked Bittensor Subnets (Live Finney Calibrated)</h2>
+              <button id="btn-jump-consensus" class="btn btn-mint" type="button">Verify Across 3 Subnets →</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Subnet</th>
+                    <th>Status</th>
+                    <th>Fit</th>
+                    <th>Est $/1M</th>
+                    <th>SLA ms</th>
+                    <th>Live Stake</th>
+                    <th>Depth</th>
+                    <th>Score</th>
+                  </tr>
+                </thead>
+                <tbody id="candidates-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="decision-hero">
+              <div>
+                <div id="primary-badge" class="primary-pill">SN-4 · Targon</div>
+                <div id="primary-category" class="small muted">Ultra-Fast Verified LLM</div>
+                <div class="small" style="margin-top:4px;color:#CBD5E1;">Detected Workload: <strong id="primary-workload">—</strong></div>
+              </div>
+              <div class="score-orb">
+                <strong id="primary-score">0.0</strong>
+                <span class="small muted">PARETO SCORE</span>
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-lbl">Effective Unit Cost</div>
+                <div id="kpi-cost" class="kpi-val">$0.000 / 1M</div>
+                <div id="kpi-savings" class="kpi-sub">0% saved</div>
+                <div id="kpi-monthly" class="small muted">$0/mo</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-lbl">Calibrated Latency SLA</div>
+                <div id="kpi-latency" class="kpi-val">0 ms</div>
+                <div id="kpi-sla" class="kpi-sub">99.99% SLA</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-lbl">Live On-Chain Stake</div>
+                <div id="kpi-stake" class="kpi-val">0 τ</div>
+                <div id="kpi-uids" class="kpi-sub">256/256 UIDs</div>
+              </div>
+            </div>
+
+            <span class="control-label">Automatic Failover Waterfall</span>
+            <div id="failover-waterfall" class="waterfall-strip"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Pareto Frontier: Cost vs. Latency vs. Live TAO Depth</h2>
+              <span class="tag tag-mint">HTML5 CANVAS</span>
+            </div>
+            <canvas id="pareto-canvas" class="chart-canvas" width="760" height="325"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: MULTI-SUBNET CONSENSUS & HALLUCINATION SHIELD                -->
+    <!-- =================================================================== -->
+    <section id="tab-consensus" class="tab-panel">
+      <div class="card">
+        <div class="consensus-top">
+          <div>
+            <span class="control-label">Active Multi-Subnet Verification Query</span>
+            <div id="consensus-task-label" style="font-size:0.95rem;font-weight:600;max-width:980px;">—</div>
+          </div>
+          <div class="btn-row">
+            <span id="consensus-status-badge" class="status-badge badge-mint">STRONG_CONSENSUS</span>
+            <button id="toggle-rogue-btn" class="btn btn-danger" type="button">🧪 Inject Rogue Miner Hallucination</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" style="margin-top:14px;margin-bottom:10px;">
+          <div class="kpi-box">
+            <div class="kpi-lbl">Raw 3-Subnet Panel Agreement</div>
+            <div id="agree-raw" class="kpi-val">0.0%</div>
+            <div class="small muted">Pairwise Semantic + Numeric + Verdict</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-lbl">Protected Majority Quorum</div>
+            <div id="agree-quorum" class="kpi-val text-mint">0.0%</div>
+            <div class="small muted">Post-quarantine verified consensus</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-lbl">Isolated Outlier Subnets</div>
+            <div id="agree-outliers" class="kpi-val">None (0)</div>
+            <div class="small muted">Excluded from synthesized output</div>
+          </div>
+        </div>
+        <div id="shield-summary" class="small" style="color:#CBD5E1;">—</div>
+      </div>
+
+      <div class="grid-3" id="panel-responses-grid" style="margin-top:16px;"></div>
+
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Consensus Signals Radar &amp; Peer Agreement Cutoff</h2>
+            <span class="tag tag-violet">HALLUCINATION SHIELD</span>
+          </div>
+          <canvas id="consensus-canvas" class="chart-canvas" width="760" height="245"></canvas>
+          <div style="margin-top:14px;">
+            <span class="control-label">Protected Final Synthesized Output</span>
+            <div id="final-synthesized-output" class="final-output-box">—</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Cryptographic SHA-256 Verifiable Inference Receipt</h2>
+            <span id="receipt-verify-status" class="tag tag-mint">VALID</span>
+          </div>
+          <div class="small muted">Anchored to live Bittensor Finney finalized block hash. Tampering any field breaks verification.</div>
+
+          <div class="receipt-grid">
+            <div class="receipt-kv" style="grid-column:1 / -1;">
+              <span>Verifiable Receipt Hash (SHA-256)</span>
+              <code id="receipt-hash-val">—</code>
+            </div>
+            <div class="receipt-kv" style="grid-column:1 / -1;">
+              <span>Finney On-Chain Block Anchor</span>
+              <code id="receipt-block-val">—</code>
+            </div>
+            <div class="receipt-kv">
+              <span>Prompt SHA-256</span>
+              <code id="receipt-prompt-sha">—</code>
+            </div>
+            <div class="receipt-kv">
+              <span>Final Output SHA-256</span>
+              <code id="receipt-output-sha">—</code>
+            </div>
+          </div>
+
+          <div id="receipt-verify-errors" class="small" style="color:#FDA4AF;min-height:18px;margin-bottom:8px;"></div>
+
+          <div class="btn-row">
+            <button id="btn-verify-receipt" class="btn btn-mint" type="button">Verify Integrity</button>
+            <button id="btn-tamper-receipt" class="btn btn-danger" type="button">Simulate Receipt Tamper</button>
+            <button id="btn-restore-receipt" class="btn" type="button">Restore Valid Receipt</button>
+            <button id="btn-copy-receipt" class="btn" type="button">Copy Receipt JSON</button>
+            <button id="btn-download-receipt" class="btn btn-primary" type="button">Download Receipt JSON</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: LIVE FINNEY SUBNET MARKETPLACE & ECONOMICS                   -->
+    <!-- =================================================================== -->
+    <section id="tab-marketplace" class="tab-panel">
+      <div class="mkt-kpi-strip">
+        <div class="kpi-box">
+          <div class="kpi-lbl">Finney Block Height</div>
+          <div id="mkt-block" class="kpi-val text-mint">#9,777,071</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">Runtime Spec</div>
+          <div id="mkt-spec" class="kpi-val">node-subtensor</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">Total Active Subnets</div>
+          <div id="mkt-networks" class="kpi-val">143</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">Tracked 5-Subnet TAO</div>
+          <div id="mkt-total-tao" class="kpi-val text-mint">455,809 τ</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">Active Miner/Val UIDs</div>
+          <div id="mkt-total-uids" class="kpi-val">1,280 / 1,280</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">Last Telemetry Sync</div>
+          <div id="mkt-fetched-at" class="kpi-val" style="font-size:0.78rem;">—</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Live Bittensor Finney Subtensor Storage — SN-1, SN-4, SN-8, SN-19, SN-64</h2>
+            <div class="small muted">Finalized Hash: <code id="mkt-hash" class="mono text-mint">—</code></div>
+          </div>
+          <button id="btn-mkt-refresh" class="btn btn-mint" type="button">↻ Fetch Live Finney RPC (WSS/HTTPS)</button>
+        </div>
+
+        <div id="rpc-status-log" class="rpc-log" style="margin-bottom:14px;">Ready to query wss://entrypoint-finney.opentensor.ai:443 via pure-JS BigInt Twox128 + SCALE decoding.</div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subnet</th>
+                <th>Modalities</th>
+                <th>Live SubnetTAO</th>
+                <th>Live AlphaIn</th>
+                <th>Alpha Spot Price</th>
+                <th>Active UIDs</th>
+                <th>Cumulative Vol</th>
+                <th>Tempo</th>
+                <th>Est $/1M</th>
+                <th>Calibrated SLA</th>
+              </tr>
+            </thead>
+            <tbody id="marketplace-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">On-Chain TAO Liquidity Depth vs. Dynamic Alpha Spot Price</h2>
+          <span class="tag tag-mint">PURE TWOX128 + SCALE TELEMETRY</span>
+        </div>
+        <canvas id="liquidity-canvas" class="chart-canvas" width="1280" height="235"></canvas>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: BYOK LIVE ENDPOINT CONNECTOR & SDK EXPORT                    -->
+    <!-- =================================================================== -->
+    <section id="tab-byok" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Optional BYOK OpenAI-Compatible Bittensor Subnet Connector</h2>
+            <span class="tag tag-mint">RAM-ONLY · ZERO STORAGE</span>
+          </div>
+
+          <div class="security-callout">
+            <strong>Security Guarantee:</strong> SubnetMesh AI works 100% out-of-the-box with zero API keys using live Finney on-chain routing + deterministic consensus simulation. If you paste an optional Chutes/Targon key here, it lives strictly in volatile browser RAM (never written to <code>localStorage</code>, <code>sessionStorage</code>, cookies, or SHA-256 receipts).
+          </div>
+
+          <span class="control-label">Quick Bittensor Subnet Gateway Presets</span>
+          <div class="preset-row" style="margin-top:4px;">
+            <button class="preset-btn gw-preset" data-url="https://llm.chutes.ai/v1/chat/completions" data-model="deepseek-ai/DeepSeek-V3" type="button">SN-64 Chutes (DeepSeek-V3)</button>
+            <button class="preset-btn gw-preset" data-url="https://api.targon.com/v1/chat/completions" data-model="meta-llama/Llama-3.3-70B-Instruct" type="button">SN-4 Targon (Llama-3.3-70B)</button>
+            <button class="preset-btn gw-preset" data-url="https://api.nineteen.ai/v1/chat/completions" data-model="unsloth/Llama-3.2-11B-Vision-Instruct" type="button">SN-19 Nineteen (Vision)</button>
+          </div>
+
+          <div class="form-field">
+            <label class="control-label" for="byok-url">OpenAI-Compatible Subnet Endpoint URL</label>
+            <input id="byok-url" class="text-input mono" type="url" value="https://llm.chutes.ai/v1/chat/completions" />
+          </div>
+
+          <div class="form-field">
+            <label class="control-label" for="byok-model">Model Identifier</label>
+            <input id="byok-model" class="text-input mono" type="text" value="deepseek-ai/DeepSeek-V3" />
+          </div>
+
+          <div class="form-field">
+            <label class="control-label" for="byok-key">RAM-Only API Key (Optional)</label>
+            <input id="byok-key" class="text-input mono" type="password" autocomplete="off" placeholder="Paste optional Chutes / Targon bearer token (never saved)" />
+          </div>
+
+          <div class="btn-row">
+            <button id="btn-byok-arm" class="btn btn-primary" type="button">Arm Live BYOK Primary</button>
+            <button id="btn-byok-test" class="btn btn-mint" type="button">Test Live Prompt Now</button>
+            <button id="btn-byok-purge" class="btn btn-danger" type="button">Purge Key from RAM</button>
+          </div>
+
+          <div id="byok-status-box" class="byok-status">Idle — currently running in zero-key deterministic multi-subnet simulation mode.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Copyable Integration Snippets (Live-Synced to Active Task)</h2>
+            <button id="btn-copy-sdk" class="btn btn-mint" type="button">Copy Snippet</button>
+          </div>
+
+          <div class="sdk-tabs">
+            <button class="sdk-tab-btn active" data-lang="python-cli" type="button">Python CLI</button>
+            <button class="sdk-tab-btn" data-lang="python-sdk" type="button">Python SDK</button>
+            <button class="sdk-tab-btn" data-lang="curl" type="button">cURL</button>
+            <button class="sdk-tab-btn" data-lang="javascript" type="button">JavaScript</button>
+          </div>
+
+          <pre id="sdk-code-pre" class="code-pre"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/subnets-live.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/router-app.js"></script>
+</body>
+</html>
