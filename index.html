@@ -3,152 +3,220 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SubnetMesh AI — Multi-Subnet Bittensor Router &amp; Verifiable Consensus Engine</title>
+  <title>SubnetMesh AI — Multi-Subnet Bittensor Router &amp; Verifiable Consensus Control Plane</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='2' fill='%230F172A'/%3E%3Cpath d='M5 12H10L13 7H19M10 12L13 17H19' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='square'/%3E%3Crect x='3.5' y='10.5' width='3' height='3' rx='0.5' fill='%230F766E'/%3E%3Crect x='17.5' y='5.5' width='3' height='3' rx='0.5' fill='%230F766E'/%3E%3Crect x='17.5' y='15.5' width='3' height='3' rx='0.5' fill='%2394A3B8'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark">SM</div>
-      <div>
-        <div class="brand-title">
-          SubnetMesh AI
-          <span class="track-badge">BITTENSOR HACKATHON · TRACK 3</span>
+    <div class="topbar-inner">
+      <div class="brand-nav">
+        <div class="brand">
+          <svg class="brand-emblem" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="2" fill="#0F172A" stroke="#0F172A" stroke-width="1.5" />
+            <path d="M5.5 12H10.5L13.5 7H18.5M10.5 12L13.5 17H18.5" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="square" />
+            <rect x="4" y="10.5" width="3" height="3" rx="0.5" fill="#14B8A6" />
+            <rect x="17" y="5.5" width="3" height="3" rx="0.5" fill="#14B8A6" />
+            <rect x="17" y="15.5" width="3" height="3" rx="0.5" fill="#94A3B8" />
+          </svg>
+          <span class="brand-title">SubnetMesh AI</span>
+          <span class="brand-divider" aria-hidden="true">/</span>
         </div>
-        <div class="brand-sub">Multi-Subnet Decentralized AI Router &amp; Verifiable Consensus Shield (SN-1 · SN-4 · SN-8 · SN-19 · SN-64)</div>
+
+        <nav class="nav-strip" aria-label="SubnetMesh Control Plane Views">
+          <button class="nav-tab active" data-tab="router" type="button">Router Studio</button>
+          <button class="nav-tab" data-tab="consensus" type="button">Consensus Shield</button>
+          <button class="nav-tab" data-tab="marketplace" type="button">Finney Economics</button>
+          <button class="nav-tab" data-tab="byok" type="button">BYOK &amp; SDK</button>
+        </nav>
+      </div>
+
+      <div class="telemetry-strip" aria-label="Live Finney Telemetry Readout">
+        <span id="pill-telemetry" class="tel-item tel-snapshot"><span class="status-sq status-sq-snap"></span>FINNEY SNAPSHOT</span>
+        <span class="tel-sep" aria-hidden="true">|</span>
+        <span id="pill-block" class="tel-item tel-block">BLK #9,777,071</span>
+        <span class="tel-sep" aria-hidden="true">|</span>
+        <span id="pill-inference" class="tel-item tel-sim">SIM / BYOK</span>
+        <button id="btn-refresh-finney" class="btn btn-compact" type="button" title="Query Live Bittensor Finney Subtensor RPC">
+          <svg class="ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1M13.5 2.5V5.5H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+          </svg>
+          <span>Sync Finney</span>
+        </button>
       </div>
     </div>
-
-    <div class="provenance-bar">
-      <span id="pill-telemetry" class="prov-pill pill-snapshot">VERIFIED FINNEY SNAPSHOT</span>
-      <span id="pill-inference" class="prov-pill pill-sim">SIMULATED INFERENCE / OPTIONAL BYOK</span>
-      <span id="pill-block" class="prov-pill">Finney #9,777,071</span>
-      <button id="btn-refresh-finney" class="btn btn-primary" type="button">↻ Refresh Live Finney</button>
-    </div>
   </header>
-
-  <nav class="nav-strip" aria-label="SubnetMesh Workspace Tabs">
-    <button class="nav-tab active" data-tab="router" type="button"><span class="tab-num">01</span> Multi-Subnet AI Router Studio</button>
-    <button class="nav-tab" data-tab="consensus" type="button"><span class="tab-num">02</span> Consensus &amp; Hallucination Shield</button>
-    <button class="nav-tab" data-tab="marketplace" type="button"><span class="tab-num">03</span> Live Finney Subnet Economics</button>
-    <button class="nav-tab" data-tab="byok" type="button"><span class="tab-num">04</span> BYOK Live Connector &amp; SDK</button>
-  </nav>
 
   <main class="main-wrap">
     <!-- =================================================================== -->
     <!-- TAB 1: MULTI-SUBNET AI ROUTER STUDIO                                -->
     <!-- =================================================================== -->
     <section id="tab-router" class="tab-panel active">
-      <div class="grid-2">
+      <div class="view-header">
         <div>
-          <div class="card">
-            <div class="card-head">
-              <h2 class="card-title">Task Workload &amp; Multi-Subnet Routing Controls</h2>
-              <span class="tag tag-violet">LIVE ON-CHAIN PARETO ENGINE</span>
+          <h1 class="view-title">Multi-Subnet Inference Routing Mesh</h1>
+          <p class="view-desc">Live Bittensor Finney Pareto routing across SN-1 Apex, SN-4 Targon, SN-8 PTN, SN-19 Nineteen, and SN-64 Chutes.</p>
+        </div>
+        <div class="view-meta mono">SUBTENSOR TRACK 3 · DETERMINISTIC PARETO ENGINE</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="col-stack">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Workload &amp; Routing Policy</h2>
+              <span class="meta-tag meta-tag-accent">PARETO OPTIMIZER</span>
             </div>
 
-            <label class="control-label" for="task-input">Enter AI Workload or Select 1-Click Track 3 Demo Preset</label>
-            <textarea id="task-input" class="textarea-input" rows="2" placeholder="Describe your AI task (audit, vision triage, macro quant signal, batch summarization)..."></textarea>
+            <label class="control-label" for="task-input">Inference Workload Prompt</label>
+            <textarea id="task-input" class="textarea-input" rows="2" placeholder="Describe your AI workload (smart contract audit, vision triage, macro quant signal, batch summarization)..."></textarea>
 
-            <div class="preset-row">
-              <button class="preset-btn active" data-preset="audit" type="button">🛡 DeFi Smart Contract Audit</button>
-              <button class="preset-btn" data-preset="medical" type="button">🩺 Multimodal Medical Image Triage</button>
-              <button class="preset-btn" data-preset="macro" type="button">📈 Real-Time Macro Market Signal</button>
-              <button class="preset-btn" data-preset="batch" type="button">⚡ Low-Cost Batch Summarization</button>
-              <button class="preset-btn" data-preset="agent" type="button">🤖 Real-Time Coding Agent</button>
+            <div class="preset-row" role="group" aria-label="Demo Workload Presets">
+              <button class="preset-btn active" data-preset="audit" type="button">
+                <svg class="ico" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 1.5L13 3.5V7.8C13 11.1 10.9 13.4 8 14.5C5.1 13.4 3 11.1 3 7.8V3.5L8 1.5Z" stroke="currentColor" stroke-width="1.35" />
+                </svg>
+                <span>DeFi Audit</span>
+              </button>
+              <button class="preset-btn" data-preset="medical" type="button">
+                <svg class="ico" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="2" y="2" width="12" height="12" rx="1.5" stroke="currentColor" stroke-width="1.35" />
+                  <path d="M8 5V11M5 8H11" stroke="currentColor" stroke-width="1.4" />
+                </svg>
+                <span>Medical Vision</span>
+              </button>
+              <button class="preset-btn" data-preset="macro" type="button">
+                <svg class="ico" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2 11.5L6 7.5L9 10L14 4.5M14 4.5H10.8M14 4.5V7.7" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
+                </svg>
+                <span>Macro Quant</span>
+              </button>
+              <button class="preset-btn" data-preset="batch" type="button">
+                <svg class="ico" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2.5 5L8 2.5L13.5 5L8 7.5L2.5 5ZM2.5 8.2L8 10.7L13.5 8.2M2.5 11.2L8 13.7L13.5 11.2" stroke="currentColor" stroke-width="1.3" />
+                </svg>
+                <span>Batch Serverless</span>
+              </button>
+              <button class="preset-btn" data-preset="agent" type="button">
+                <svg class="ico" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 4.5L6.5 8L3 11.5M8.5 11.5H13" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
+                </svg>
+                <span>Coding Agent</span>
+              </button>
             </div>
 
             <div class="controls-split">
               <div>
-                <span class="control-label">Routing Optimization Mode</span>
+                <span class="control-label">Optimization Mode</span>
                 <div class="mode-group">
                   <button class="mode-btn active" data-mode="balanced" type="button">Balanced Pareto</button>
                   <button class="mode-btn" data-mode="cost" type="button">Lowest Cost</button>
-                  <button class="mode-btn" data-mode="consensus" type="button">Consensus Verified</button>
+                  <button class="mode-btn" data-mode="consensus" type="button">Consensus 3x</button>
                 </div>
               </div>
               <div>
-                <span class="control-label">Simulate Subnet Outage (Failover Test)</span>
+                <span class="control-label">Circuit Breaker (Simulate Outage)</span>
                 <div class="degrade-row">
-                  <button class="degrade-chip" data-netuid="1" type="button">SN-1 Apex</button>
-                  <button class="degrade-chip" data-netuid="4" type="button">SN-4 Targon</button>
-                  <button class="degrade-chip" data-netuid="8" type="button">SN-8 PTN</button>
-                  <button class="degrade-chip" data-netuid="19" type="button">SN-19 Nineteen</button>
-                  <button class="degrade-chip" data-netuid="64" type="button">SN-64 Chutes</button>
+                  <button class="degrade-chip" data-netuid="1" type="button">SN-1</button>
+                  <button class="degrade-chip" data-netuid="4" type="button">SN-4</button>
+                  <button class="degrade-chip" data-netuid="8" type="button">SN-8</button>
+                  <button class="degrade-chip" data-netuid="19" type="button">SN-19</button>
+                  <button class="degrade-chip" data-netuid="64" type="button">SN-64</button>
                 </div>
               </div>
             </div>
-            <div id="router-error" class="error-banner"></div>
+            <div id="router-error" class="error-banner" role="alert"></div>
           </div>
 
-          <div class="card">
-            <div class="card-head">
-              <h2 class="card-title">Ranked Bittensor Subnets (Live Finney Calibrated)</h2>
-              <button id="btn-jump-consensus" class="btn btn-mint" type="button">Verify Across 3 Subnets →</button>
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Ranked Bittensor Subnets (Finney Calibrated)</h2>
+              <button id="btn-jump-consensus" class="btn btn-accent" type="button">
+                <span>Verify 3-Subnet Quorum</span>
+                <svg class="ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8H12.5M9 4.5L12.5 8L9 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                </svg>
+              </button>
             </div>
             <div class="table-wrap">
-              <table>
+              <table class="data-table">
                 <thead>
                   <tr>
                     <th>Subnet</th>
-                    <th>Status</th>
-                    <th>Fit</th>
-                    <th>Est $/1M</th>
-                    <th>SLA ms</th>
-                    <th>Live Stake</th>
-                    <th>Depth</th>
-                    <th>Score</th>
+                    <th>State</th>
+                    <th class="num">Fit</th>
+                    <th class="num">Est $/1M</th>
+                    <th class="num">SLA ms</th>
+                    <th class="num">Live Stake</th>
+                    <th class="num">Depth</th>
+                    <th class="num">Score</th>
                   </tr>
                 </thead>
                 <tbody id="candidates-tbody"></tbody>
               </table>
             </div>
           </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Centralized API Cost &amp; Latency Benchmark</h2>
+              <span id="benchmark-signals-tag" class="meta-tag">SIGNAL MATCH</span>
+            </div>
+            <div id="benchmark-bars" class="bench-list"></div>
+          </div>
         </div>
 
-        <div>
-          <div class="card">
+        <div class="col-stack">
+          <div class="panel">
             <div class="decision-hero">
-              <div>
-                <div id="primary-badge" class="primary-pill">SN-4 · Targon</div>
-                <div id="primary-category" class="small muted">Ultra-Fast Verified LLM</div>
-                <div class="small" style="margin-top:4px;color:#CBD5E1;">Detected Workload: <strong id="primary-workload">—</strong></div>
+              <div class="decision-main">
+                <div class="decision-eyebrow">SELECTED PRIMARY ROUTE</div>
+                <div class="decision-title-row">
+                  <div id="primary-badge" class="primary-badge">SN-4 · Targon</div>
+                  <div id="primary-category" class="small muted">Ultra-Fast Verified LLM</div>
+                </div>
+                <div class="decision-workload">Workload Profile: <strong id="primary-workload">—</strong></div>
               </div>
-              <div class="score-orb">
-                <strong id="primary-score">0.0</strong>
-                <span class="small muted">PARETO SCORE</span>
+              <div class="score-readout">
+                <span class="score-label">PARETO SCORE</span>
+                <strong id="primary-score" class="tabular">0.0</strong>
               </div>
             </div>
 
-            <div class="kpi-grid">
-              <div class="kpi-box">
+            <div class="kpi-ledger">
+              <div class="kpi-cell">
                 <div class="kpi-lbl">Effective Unit Cost</div>
-                <div id="kpi-cost" class="kpi-val">$0.000 / 1M</div>
+                <div id="kpi-cost" class="kpi-val tabular">$0.000 / 1M</div>
                 <div id="kpi-savings" class="kpi-sub">0% saved</div>
-                <div id="kpi-monthly" class="small muted">$0/mo</div>
+                <div id="kpi-monthly" class="kpi-foot tabular">$0/mo</div>
               </div>
-              <div class="kpi-box">
+              <div class="kpi-cell">
                 <div class="kpi-lbl">Calibrated Latency SLA</div>
-                <div id="kpi-latency" class="kpi-val">0 ms</div>
-                <div id="kpi-sla" class="kpi-sub">99.99% SLA</div>
+                <div id="kpi-latency" class="kpi-val tabular">0 ms</div>
+                <div id="kpi-sla" class="kpi-sub tabular">99.99% SLA</div>
               </div>
-              <div class="kpi-box">
+              <div class="kpi-cell">
                 <div class="kpi-lbl">Live On-Chain Stake</div>
-                <div id="kpi-stake" class="kpi-val">0 τ</div>
-                <div id="kpi-uids" class="kpi-sub">256/256 UIDs</div>
+                <div id="kpi-stake" class="kpi-val tabular">0 τ</div>
+                <div id="kpi-uids" class="kpi-sub tabular">256/256 UIDs</div>
               </div>
             </div>
 
-            <span class="control-label">Automatic Failover Waterfall</span>
-            <div id="failover-waterfall" class="waterfall-strip"></div>
+            <div class="dag-section">
+              <div class="dag-head">
+                <span class="control-label">Execution Topology &amp; Failover Waterfall</span>
+                <span class="small muted mono">AUTO CIRCUIT-BREAKER</span>
+              </div>
+              <div id="routing-dag-svg" class="routing-dag-svg" aria-label="Multi-Subnet Routing DAG"></div>
+              <div id="failover-waterfall" class="waterfall-strip"></div>
+            </div>
           </div>
 
-          <div class="card">
-            <div class="card-head">
-              <h2 class="card-title">Pareto Frontier: Cost vs. Latency vs. Live TAO Depth</h2>
-              <span class="tag tag-mint">HTML5 CANVAS</span>
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Pareto Frontier: Cost vs. Latency vs. TAO Stake Depth</h2>
+              <span class="meta-tag">LIVE ON-CHAIN TELEMETRY</span>
             </div>
-            <canvas id="pareto-canvas" class="chart-canvas" width="760" height="325"></canvas>
+            <canvas id="pareto-canvas" class="chart-canvas" width="760" height="300"></canvas>
           </div>
         </div>
       </div>
@@ -158,66 +226,67 @@
     <!-- TAB 2: MULTI-SUBNET CONSENSUS & HALLUCINATION SHIELD                -->
     <!-- =================================================================== -->
     <section id="tab-consensus" class="tab-panel">
-      <div class="card">
+      <div class="panel">
         <div class="consensus-top">
-          <div>
+          <div class="consensus-query-wrap">
             <span class="control-label">Active Multi-Subnet Verification Query</span>
-            <div id="consensus-task-label" style="font-size:0.95rem;font-weight:600;max-width:980px;">—</div>
+            <div id="consensus-task-label" class="consensus-query-text">—</div>
           </div>
           <div class="btn-row">
-            <span id="consensus-status-badge" class="status-badge badge-mint">STRONG_CONSENSUS</span>
-            <button id="toggle-rogue-btn" class="btn btn-danger" type="button">🧪 Inject Rogue Miner Hallucination</button>
+            <span id="consensus-status-badge" class="status-stamp stamp-ok">STRONG_CONSENSUS</span>
+            <button id="toggle-rogue-btn" class="btn btn-danger" type="button">Inject Rogue Miner</button>
           </div>
         </div>
 
-        <div class="kpi-grid" style="margin-top:14px;margin-bottom:10px;">
-          <div class="kpi-box">
+        <div class="kpi-ledger" style="margin-top:14px;">
+          <div class="kpi-cell">
             <div class="kpi-lbl">Raw 3-Subnet Panel Agreement</div>
-            <div id="agree-raw" class="kpi-val">0.0%</div>
-            <div class="small muted">Pairwise Semantic + Numeric + Verdict</div>
+            <div id="agree-raw" class="kpi-val tabular">0.0%</div>
+            <div class="kpi-foot">Pairwise Semantic + Numeric + Verdict</div>
           </div>
-          <div class="kpi-box">
+          <div class="kpi-cell">
             <div class="kpi-lbl">Protected Majority Quorum</div>
-            <div id="agree-quorum" class="kpi-val text-mint">0.0%</div>
-            <div class="small muted">Post-quarantine verified consensus</div>
+            <div id="agree-quorum" class="kpi-val tabular text-accent">0.0%</div>
+            <div class="kpi-foot">Post-quarantine verified consensus</div>
           </div>
-          <div class="kpi-box">
+          <div class="kpi-cell">
             <div class="kpi-lbl">Isolated Outlier Subnets</div>
-            <div id="agree-outliers" class="kpi-val">None (0)</div>
-            <div class="small muted">Excluded from synthesized output</div>
+            <div id="agree-outliers" class="kpi-val tabular">None (0)</div>
+            <div class="kpi-foot">Excluded from synthesized output</div>
           </div>
         </div>
-        <div id="shield-summary" class="small" style="color:#CBD5E1;">—</div>
+
+        <div id="shield-summary" class="shield-callout">—</div>
       </div>
 
-      <div class="grid-3" id="panel-responses-grid" style="margin-top:16px;"></div>
+      <div class="grid-3" id="panel-responses-grid" style="margin-top:14px;"></div>
 
-      <div class="grid-2" style="margin-top:16px;">
-        <div class="card">
-          <div class="card-head">
-            <h2 class="card-title">Consensus Signals Radar &amp; Peer Agreement Cutoff</h2>
-            <span class="tag tag-violet">HALLUCINATION SHIELD</span>
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Consensus Signal Radar &amp; 55% Outlier Cutoff</h2>
+            <span class="meta-tag meta-tag-accent">HALLUCINATION SHIELD</span>
           </div>
-          <canvas id="consensus-canvas" class="chart-canvas" width="760" height="245"></canvas>
-          <div style="margin-top:14px;">
+          <canvas id="consensus-canvas" class="chart-canvas" width="760" height="235"></canvas>
+          <div class="output-block">
             <span class="control-label">Protected Final Synthesized Output</span>
             <div id="final-synthesized-output" class="final-output-box">—</div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-head">
-            <h2 class="card-title">Cryptographic SHA-256 Verifiable Inference Receipt</h2>
-            <span id="receipt-verify-status" class="tag tag-mint">VALID</span>
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Cryptographic SHA-256 Verifiable Receipt</h2>
+            <span id="receipt-verify-status" class="tag tag-ok">VALID</span>
           </div>
-          <div class="small muted">Anchored to live Bittensor Finney finalized block hash. Tampering any field breaks verification.</div>
+          <div class="small muted">Anchored to live Bittensor Finney finalized block hash. Modifying any byte invalidates the receipt proof.</div>
 
           <div class="receipt-grid">
-            <div class="receipt-kv" style="grid-column:1 / -1;">
+            <div class="receipt-kv receipt-kv-full">
               <span>Verifiable Receipt Hash (SHA-256)</span>
               <code id="receipt-hash-val">—</code>
             </div>
-            <div class="receipt-kv" style="grid-column:1 / -1;">
+            <div class="receipt-kv receipt-kv-full">
               <span>Finney On-Chain Block Anchor</span>
               <code id="receipt-block-val">—</code>
             </div>
@@ -231,14 +300,15 @@
             </div>
           </div>
 
-          <div id="receipt-verify-errors" class="small" style="color:#FDA4AF;min-height:18px;margin-bottom:8px;"></div>
+          <div id="receipt-checks-list" class="checks-grid"></div>
+          <div id="receipt-verify-errors" class="receipt-errors"></div>
 
           <div class="btn-row">
-            <button id="btn-verify-receipt" class="btn btn-mint" type="button">Verify Integrity</button>
-            <button id="btn-tamper-receipt" class="btn btn-danger" type="button">Simulate Receipt Tamper</button>
-            <button id="btn-restore-receipt" class="btn" type="button">Restore Valid Receipt</button>
-            <button id="btn-copy-receipt" class="btn" type="button">Copy Receipt JSON</button>
-            <button id="btn-download-receipt" class="btn btn-primary" type="button">Download Receipt JSON</button>
+            <button id="btn-verify-receipt" class="btn btn-accent" type="button">Verify Integrity</button>
+            <button id="btn-tamper-receipt" class="btn btn-danger" type="button">Simulate Tamper</button>
+            <button id="btn-restore-receipt" class="btn" type="button">Restore Valid</button>
+            <button id="btn-copy-receipt" class="btn" type="button">Copy JSON</button>
+            <button id="btn-download-receipt" class="btn" type="button">Download JSON</button>
           </div>
         </div>
       </div>
@@ -249,57 +319,62 @@
     <!-- =================================================================== -->
     <section id="tab-marketplace" class="tab-panel">
       <div class="mkt-kpi-strip">
-        <div class="kpi-box">
+        <div class="kpi-cell">
           <div class="kpi-lbl">Finney Block Height</div>
-          <div id="mkt-block" class="kpi-val text-mint">#9,777,071</div>
+          <div id="mkt-block" class="kpi-val tabular text-accent">#9,777,071</div>
         </div>
-        <div class="kpi-box">
+        <div class="kpi-cell">
           <div class="kpi-lbl">Runtime Spec</div>
-          <div id="mkt-spec" class="kpi-val">node-subtensor</div>
+          <div id="mkt-spec" class="kpi-val tabular">node-subtensor</div>
         </div>
-        <div class="kpi-box">
+        <div class="kpi-cell">
           <div class="kpi-lbl">Total Active Subnets</div>
-          <div id="mkt-networks" class="kpi-val">143</div>
+          <div id="mkt-networks" class="kpi-val tabular">143</div>
         </div>
-        <div class="kpi-box">
+        <div class="kpi-cell">
           <div class="kpi-lbl">Tracked 5-Subnet TAO</div>
-          <div id="mkt-total-tao" class="kpi-val text-mint">455,809 τ</div>
+          <div id="mkt-total-tao" class="kpi-val tabular text-accent">455,809 τ</div>
         </div>
-        <div class="kpi-box">
+        <div class="kpi-cell">
           <div class="kpi-lbl">Active Miner/Val UIDs</div>
-          <div id="mkt-total-uids" class="kpi-val">1,280 / 1,280</div>
+          <div id="mkt-total-uids" class="kpi-val tabular">1,280 / 1,280</div>
         </div>
-        <div class="kpi-box">
+        <div class="kpi-cell">
           <div class="kpi-lbl">Last Telemetry Sync</div>
-          <div id="mkt-fetched-at" class="kpi-val" style="font-size:0.78rem;">—</div>
+          <div id="mkt-fetched-at" class="kpi-val kpi-val-sm tabular">—</div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-head">
+      <div class="panel">
+        <div class="panel-head">
           <div>
-            <h2 class="card-title">Live Bittensor Finney Subtensor Storage — SN-1, SN-4, SN-8, SN-19, SN-64</h2>
-            <div class="small muted">Finalized Hash: <code id="mkt-hash" class="mono text-mint">—</code></div>
+            <h2 class="panel-title">Live Bittensor Finney Subtensor Storage — SN-1, SN-4, SN-8, SN-19, SN-64</h2>
+            <div class="small muted">Finalized Hash: <code id="mkt-hash" class="mono text-accent">—</code></div>
           </div>
-          <button id="btn-mkt-refresh" class="btn btn-mint" type="button">↻ Fetch Live Finney RPC (WSS/HTTPS)</button>
+          <button id="btn-mkt-refresh" class="btn btn-accent" type="button">
+            <svg class="ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1M13.5 2.5V5.5H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+            </svg>
+            <span>Fetch Live Finney RPC</span>
+          </button>
         </div>
 
-        <div id="rpc-status-log" class="rpc-log" style="margin-bottom:14px;">Ready to query wss://entrypoint-finney.opentensor.ai:443 via pure-JS BigInt Twox128 + SCALE decoding.</div>
+        <div id="rpc-status-log" class="rpc-log">Ready to query wss://entrypoint-finney.opentensor.ai:443 via pure-JS BigInt Twox128 + SCALE decoding.</div>
 
         <div class="table-wrap">
-          <table>
+          <table class="data-table">
             <thead>
               <tr>
                 <th>Subnet</th>
                 <th>Modalities</th>
-                <th>Live SubnetTAO</th>
-                <th>Live AlphaIn</th>
-                <th>Alpha Spot Price</th>
-                <th>Active UIDs</th>
-                <th>Cumulative Vol</th>
-                <th>Tempo</th>
-                <th>Est $/1M</th>
-                <th>Calibrated SLA</th>
+                <th class="num">Live SubnetTAO</th>
+                <th class="num">Live AlphaIn</th>
+                <th class="num">Alpha Spot Price</th>
+                <th class="num">Active UIDs</th>
+                <th class="num">Cumulative Vol</th>
+                <th class="num">Tempo</th>
+                <th class="num">Est $/1M</th>
+                <th class="num">Calibrated SLA</th>
               </tr>
             </thead>
             <tbody id="marketplace-tbody"></tbody>
@@ -307,10 +382,10 @@
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-head">
-          <h2 class="card-title">On-Chain TAO Liquidity Depth vs. Dynamic Alpha Spot Price</h2>
-          <span class="tag tag-mint">PURE TWOX128 + SCALE TELEMETRY</span>
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">On-Chain TAO Liquidity Depth vs. Dynamic Alpha Spot Price</h2>
+          <span class="meta-tag">TWOX128 + SCALE TELEMETRY</span>
         </div>
         <canvas id="liquidity-canvas" class="chart-canvas" width="1280" height="235"></canvas>
       </div>
@@ -321,21 +396,21 @@
     <!-- =================================================================== -->
     <section id="tab-byok" class="tab-panel">
       <div class="grid-2">
-        <div class="card">
-          <div class="card-head">
-            <h2 class="card-title">Optional BYOK OpenAI-Compatible Bittensor Subnet Connector</h2>
-            <span class="tag tag-mint">RAM-ONLY · ZERO STORAGE</span>
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Optional BYOK Bittensor Subnet Connector</h2>
+            <span class="meta-tag meta-tag-accent">RAM-ONLY · ZERO STORAGE</span>
           </div>
 
           <div class="security-callout">
-            <strong>Security Guarantee:</strong> SubnetMesh AI works 100% out-of-the-box with zero API keys using live Finney on-chain routing + deterministic consensus simulation. If you paste an optional Chutes/Targon key here, it lives strictly in volatile browser RAM (never written to <code>localStorage</code>, <code>sessionStorage</code>, cookies, or SHA-256 receipts).
+            <strong>Security Guarantee:</strong> SubnetMesh AI operates with zero API keys using live Finney on-chain routing and deterministic consensus simulation. Any Chutes/Targon bearer token pasted below resides strictly in volatile browser RAM — never persisted to <code>localStorage</code>, <code>sessionStorage</code>, cookies, or SHA&#8209;256 receipts.
           </div>
 
-          <span class="control-label">Quick Bittensor Subnet Gateway Presets</span>
-          <div class="preset-row" style="margin-top:4px;">
-            <button class="preset-btn gw-preset" data-url="https://llm.chutes.ai/v1/chat/completions" data-model="deepseek-ai/DeepSeek-V3" type="button">SN-64 Chutes (DeepSeek-V3)</button>
-            <button class="preset-btn gw-preset" data-url="https://api.targon.com/v1/chat/completions" data-model="meta-llama/Llama-3.3-70B-Instruct" type="button">SN-4 Targon (Llama-3.3-70B)</button>
-            <button class="preset-btn gw-preset" data-url="https://api.nineteen.ai/v1/chat/completions" data-model="unsloth/Llama-3.2-11B-Vision-Instruct" type="button">SN-19 Nineteen (Vision)</button>
+          <span class="control-label">Bittensor Subnet Gateway Presets</span>
+          <div class="preset-row">
+            <button class="gw-preset active" data-url="https://llm.chutes.ai/v1/chat/completions" data-model="deepseek-ai/DeepSeek-V3" type="button">SN-64 Chutes · DeepSeek-V3</button>
+            <button class="gw-preset" data-url="https://api.targon.com/v1/chat/completions" data-model="meta-llama/Llama-3.3-70B-Instruct" type="button">SN-4 Targon · Llama-3.3-70B</button>
+            <button class="gw-preset" data-url="https://api.nineteen.ai/v1/chat/completions" data-model="unsloth/Llama-3.2-11B-Vision-Instruct" type="button">SN-19 Nineteen · Vision</button>
           </div>
 
           <div class="form-field">
@@ -354,21 +429,21 @@
           </div>
 
           <div class="btn-row">
-            <button id="btn-byok-arm" class="btn btn-primary" type="button">Arm Live BYOK Primary</button>
-            <button id="btn-byok-test" class="btn btn-mint" type="button">Test Live Prompt Now</button>
+            <button id="btn-byok-arm" class="btn btn-dark" type="button">Arm Live BYOK Primary</button>
+            <button id="btn-byok-test" class="btn btn-accent" type="button">Test Live Prompt</button>
             <button id="btn-byok-purge" class="btn btn-danger" type="button">Purge Key from RAM</button>
           </div>
 
-          <div id="byok-status-box" class="byok-status">Idle — currently running in zero-key deterministic multi-subnet simulation mode.</div>
+          <div id="byok-status-box" class="byok-status">Idle — running in zero-key deterministic multi-subnet simulation mode.</div>
         </div>
 
-        <div class="card">
-          <div class="card-head">
-            <h2 class="card-title">Copyable Integration Snippets (Live-Synced to Active Task)</h2>
-            <button id="btn-copy-sdk" class="btn btn-mint" type="button">Copy Snippet</button>
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Live-Synced Integration Snippets</h2>
+            <button id="btn-copy-sdk" class="btn btn-accent" type="button">Copy Snippet</button>
           </div>
 
-          <div class="sdk-tabs">
+          <div class="sdk-tabs" role="tablist">
             <button class="sdk-tab-btn active" data-lang="python-cli" type="button">Python CLI</button>
             <button class="sdk-tab-btn" data-lang="python-sdk" type="button">Python SDK</button>
             <button class="sdk-tab-btn" data-lang="curl" type="button">cURL</button>
