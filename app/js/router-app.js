@@ -623,7 +623,7 @@
       shieldSummary = `All ${n} Bittensor subnets converged (${overallPct}% agreement). No rogue or hallucinating miner outputs detected.`;
     } else if (flaggedOutliers.length && trustedIdx.length >= 2 && quorumPct >= 65.0) {
       status = "QUORUM_WITH_OUTLIER_ISOLATED";
-      shieldSummary = `Hallucination Shield quarantined outlier ${flaggedOutliers.join(", ")} (raw panel ${overallPct}% → protected quorum ${quorumPct}%). Synthesized output excludes rogue response.`;
+      shieldSummary = `Hallucination Shield quarantined outlier ${flaggedOutliers.join(", ")} (raw panel ${overallPct}% to protected quorum ${quorumPct}%). Synthesized output excludes rogue response.`;
     } else {
       status = "DISAGREEMENT_ESCALATE";
       shieldSummary = `Cross-subnet disagreement detected (${overallPct}%). Escalate for human review before executing downstream actions.`;
@@ -737,21 +737,21 @@
     const cat = state.catalog;
     const isLive = cat.telemetry_source === "LIVE_FINNEY_SUBTENSOR_RPC";
     const telPill = $("pill-telemetry");
-    telPill.className = isLive ? "prov-pill pill-live" : "prov-pill pill-snapshot";
+    telPill.className = isLive ? "tel-item tel-live" : "tel-item tel-snapshot";
     telPill.innerHTML = isLive
-      ? `<span class="pulse-dot"></span>LIVE FINNEY SUBTENSOR RPC · ${cat.transport}`
-      : `<span class="snap-dot"></span>VERIFIED FINNEY SNAPSHOT · BLK #${fmtNum(cat.chain.block_number)}`;
+      ? `<span class="status-sq status-sq-live"></span>FINNEY LIVE RPC (${cat.transport})`
+      : `<span class="status-sq status-sq-snap"></span>FINNEY SNAPSHOT`;
 
     const infPill = $("pill-inference");
     if (state.byok.armed && state.byok.apiKey) {
-      infPill.className = "prov-pill pill-byok";
-      infPill.innerHTML = `<span class="pulse-dot"></span>LIVE BYOK ENDPOINT ARMED (RAM-ONLY)`;
+      infPill.className = "tel-item tel-byok";
+      infPill.innerHTML = `<span class="status-sq status-sq-byok"></span>BYOK ARMED (RAM)`;
     } else {
-      infPill.className = "prov-pill pill-sim";
-      infPill.textContent = "SIMULATED INFERENCE / OPTIONAL BYOK";
+      infPill.className = "tel-item tel-sim";
+      infPill.textContent = "SIM / BYOK";
     }
 
-    $("pill-block").textContent = `Finney #${fmtNum(cat.chain.block_number)} · ${cat.chain.spec_name}@${cat.chain.spec_version} · ${cat.chain.total_networks} Subnets`;
+    $("pill-block").textContent = `BLK #${fmtNum(cat.chain.block_number)} · ${cat.chain.total_networks} SN`;
   }
 
   function recomputeAll() {
@@ -777,13 +777,63 @@
     renderSdkCode();
   }
 
+  function renderRoutingDagSvg(plan) {
+    const wrap = $("routing-dag-svg");
+    if (!wrap || !plan) return;
+    const p = plan.primary_subnet;
+    const backups = plan.failover_waterfall.slice(0, 2);
+    const modeTag = plan.mode.toUpperCase();
+    const quorumText =
+      plan.mode === "consensus"
+        ? `3-SUBNET QUORUM (${plan.consensus_panel.map((m) => m.code).join("+")})`
+        : backups.length
+        ? `FAILOVER (${backups.map((b) => b.code).join(" / ")})`
+        : "SINGLE HEALTHY NODE";
+    const blkText = `BLK #${fmtNum(plan.chain_anchor.block_number)}`;
+
+    wrap.innerHTML = `<svg viewBox="0 0 680 74" width="680" height="74" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Multi-Subnet Routing DAG">
+      <line x1="120" y1="37" x2="152" y2="37" stroke="#94A3B8" stroke-width="1.4" />
+      <polygon points="152,37 146,33.5 146,40.5" fill="#64748B" />
+      <line x1="296" y1="37" x2="328" y2="21" stroke="#0F766E" stroke-width="1.6" />
+      <polygon points="328,21 321,20.5 324,26.5" fill="#0F766E" />
+      <line x1="296" y1="37" x2="328" y2="54" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 2" />
+      <polygon points="328,54 321,50.5 324,56.5" fill="#94A3B8" />
+      <line x1="504" y1="21" x2="536" y2="37" stroke="#0F766E" stroke-width="1.6" />
+      <line x1="504" y1="54" x2="536" y2="37" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 2" />
+      <polygon points="536,37 529,33.5 529,40.5" fill="#0F766E" />
+
+      <rect x="2" y="16" width="118" height="42" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+      <text x="11" y="32" fill="#64748B" font-family="JetBrains Mono, Consolas, monospace" font-size="8.5" font-weight="700">INGRESS TASK</text>
+      <text x="11" y="47" fill="#0F172A" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700">${escapeHtml(plan.classification.domain.toUpperCase())}</text>
+
+      <rect x="154" y="16" width="142" height="42" rx="2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2" />
+      <rect x="154" y="16" width="3" height="42" fill="#0F766E" />
+      <text x="165" y="32" fill="#64748B" font-family="JetBrains Mono, Consolas, monospace" font-size="8.5" font-weight="700">PARETO ROUTER</text>
+      <text x="165" y="47" fill="#0F172A" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700">POLICY: ${escapeHtml(modeTag)}</text>
+
+      <rect x="330" y="4" width="174" height="31" rx="2" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.3" />
+      <rect x="330" y="4" width="3" height="31" fill="${escapeHtml(p.color)}" />
+      <text x="340" y="17" fill="#0F766E" font-family="JetBrains Mono, Consolas, monospace" font-size="8.5" font-weight="700">PRIMARY ROUTE</text>
+      <text x="340" y="29" fill="#0F172A" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700">${escapeHtml(p.code)} ${escapeHtml(p.name)} · ${p.calibrated_latency_ms}ms</text>
+
+      <rect x="330" y="40" width="174" height="30" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+      <text x="340" y="53" fill="#64748B" font-family="JetBrains Mono, Consolas, monospace" font-size="8" font-weight="700">${plan.mode === "consensus" ? "PARALLEL VERIFIERS" : "HOT STANDBY PATH"}</text>
+      <text x="340" y="64" fill="#334155" font-family="JetBrains Mono, Consolas, monospace" font-size="8.8" font-weight="600">${escapeHtml(quorumText)}</text>
+
+      <rect x="538" y="16" width="140" height="42" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+      <rect x="538" y="16" width="3" height="42" fill="#047857" />
+      <text x="548" y="32" fill="#047857" font-family="JetBrains Mono, Consolas, monospace" font-size="8.5" font-weight="700">SHA-256 RECEIPT</text>
+      <text x="548" y="47" fill="#0F172A" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700">${escapeHtml(blkText)}</text>
+    </svg>`;
+  }
+
   function renderRouterTab() {
     const plan = state.routePlan;
     const p = plan.primary_subnet;
     const ca = plan.cost_analysis;
 
     $("primary-badge").textContent = `${p.code} · ${p.name}`;
-    $("primary-badge").style.borderColor = p.color;
+    $("primary-badge").style.borderLeftColor = p.color;
     $("primary-badge").style.color = p.color;
     $("primary-category").textContent = p.category;
     $("primary-score").textContent = p.scores.composite_score.toFixed(1);
@@ -808,12 +858,16 @@
       chip.classList.toggle("is-degraded", state.degraded.has(sn));
     });
 
+    // Flat architectural SVG routing DAG
+    renderRoutingDagSvg(plan);
+
     // Failover waterfall
+    const arrowSvg = `<svg class="ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H12.5M9 4.5L12.5 8L9 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" /></svg>`;
     const wfHtml = [
       `<div class="wf-node wf-primary"><span class="wf-step">PRIMARY</span><strong>${p.code} ${p.name}</strong><small>${p.calibrated_latency_ms}ms · $${p.est_cost_per_1m_usd.toFixed(3)}/1M</small></div>`,
       ...plan.failover_waterfall.slice(0, 3).map(
         (f) =>
-          `<div class="wf-arrow">→</div><div class="wf-node"><span class="wf-step">BACKUP ${f.priority}</span><strong>${f.code} ${f.name}</strong><small>${f.calibrated_latency_ms}ms (${f.delta_latency_ms >= 0 ? "+" : ""}${f.delta_latency_ms}ms) · $${f.est_cost_per_1m_usd.toFixed(3)}</small></div>`
+          `<div class="wf-arrow">${arrowSvg}</div><div class="wf-node"><span class="wf-step">BACKUP ${f.priority}</span><strong>${f.code} ${f.name}</strong><small>${f.calibrated_latency_ms}ms (${f.delta_latency_ms >= 0 ? "+" : ""}${f.delta_latency_ms}ms) · $${f.est_cost_per_1m_usd.toFixed(3)}</small></div>`
       ),
     ].join("");
     $("failover-waterfall").innerHTML = wfHtml;
@@ -827,24 +881,59 @@
         const badge = c.is_degraded
           ? `<span class="tag tag-danger">CIRCUIT OPEN</span>`
           : isPrimary
-          ? `<span class="tag tag-mint">★ SELECTED</span>`
+          ? `<span class="tag tag-ok">PRIMARY</span>`
           : c.is_pareto_optimal
-          ? `<span class="tag tag-violet">PARETO</span>`
+          ? `<span class="tag tag-accent">PARETO</span>`
           : `<span class="tag tag-muted">STANDBY</span>`;
+        const barPct = Math.max(4, Math.min(100, c.scores.composite_score));
+        const barColor = c.is_degraded ? "#B91C1C" : isPrimary ? "#0F766E" : "#64748B";
         return `<tr class="${rowClass}">
-          <td><span class="sn-dot" style="background:${c.color}"></span><strong>${c.code}</strong> ${c.name}</td>
+          <td><span class="sn-swatch" style="background:${c.color}"></span><strong>${c.code}</strong> ${c.name}</td>
           <td>${badge}</td>
-          <td class="mono">${c.scores.capability_fit.toFixed(0)}</td>
-          <td class="mono">$${c.est_cost_per_1m_usd.toFixed(3)}</td>
-          <td class="mono">${c.calibrated_latency_ms} ms</td>
-          <td class="mono">${fmtNum(c.subnet_tao, 0)} τ</td>
-          <td class="mono">${c.scores.economic_depth.toFixed(1)}</td>
-          <td class="mono score-cell">${c.scores.composite_score.toFixed(1)}</td>
+          <td class="num mono">${c.scores.capability_fit.toFixed(0)}</td>
+          <td class="num mono">$${c.est_cost_per_1m_usd.toFixed(3)}</td>
+          <td class="num mono">${c.calibrated_latency_ms} ms</td>
+          <td class="num mono">${fmtNum(c.subnet_tao, 0)} τ</td>
+          <td class="num mono">${c.scores.economic_depth.toFixed(1)}</td>
+          <td class="num mono score-cell"><span class="score-bar-wrap"><span class="score-bar-track"><span class="score-bar-fill" style="width:${barPct}%;background:${barColor}"></span></span><span>${c.scores.composite_score.toFixed(1)}</span></span></td>
         </tr>`;
       })
       .join("");
 
     global.SubnetMeshCharts.drawParetoScatterChart($("pareto-canvas"), plan);
+
+    // Centralized API Cost & Latency Benchmark bars
+    const benchWrap = $("benchmark-bars");
+    const sigTag = $("benchmark-signals-tag");
+    if (sigTag) {
+      const sigs = (plan.classification.matched_signals || []).slice(0, 3);
+      sigTag.textContent = sigs.length ? `SIGNALS: ${sigs.join(" · ").toUpperCase()}` : "DEFAULT FAST-LLM PROFILE";
+    }
+    if (benchWrap) {
+      const rows = [
+        {
+          name: `SubnetMesh (${p.code} ${plan.mode})`,
+          cost: ca.subnetmesh_cost_per_1m_usd,
+          lat: plan.sla_projection.effective_latency_ms,
+          active: true,
+        },
+        { name: "GPT-4o Blended API", cost: CENTRALIZED_BASELINES["gpt-4o"].cost_per_1m_usd, lat: CENTRALIZED_BASELINES["gpt-4o"].latency_ms, active: false },
+        { name: "Claude Sonnet API", cost: CENTRALIZED_BASELINES["claude-sonnet"].cost_per_1m_usd, lat: CENTRALIZED_BASELINES["claude-sonnet"].latency_ms, active: false },
+        { name: "Frontier Reasoning API", cost: CENTRALIZED_BASELINES["reasoning-tier"].cost_per_1m_usd, lat: CENTRALIZED_BASELINES["reasoning-tier"].latency_ms, active: false },
+      ];
+      const maxC = Math.max(...rows.map((r) => r.cost), 1);
+      benchWrap.innerHTML = rows
+        .map((r) => {
+          const pct = Math.max(2.5, (r.cost / maxC) * 100);
+          const col = r.active ? "#0F766E" : "#94A3B8";
+          return `<div class="bench-row${r.active ? " bench-row-active" : ""}">
+            <span class="bench-name">${escapeHtml(r.name)}</span>
+            <span class="bench-track"><span class="bench-fill" style="width:${pct.toFixed(1)}%;background:${col}"></span></span>
+            <span class="bench-metric">$${r.cost.toFixed(3)} · ${r.lat}ms</span>
+          </div>`;
+        })
+        .join("");
+    }
   }
 
   function renderConsensusTab() {
@@ -852,10 +941,12 @@
     const c = v.consensus;
 
     $("consensus-task-label").textContent = state.routePlan.task;
-    $("toggle-rogue-btn").classList.toggle("active", state.injectHallucination);
-    $("toggle-rogue-btn").textContent = state.injectHallucination
-      ? "⚠ Rogue Miner Hallucination INJECTED (Click to Cure)"
-      : "🧪 Inject Rogue Miner Hallucination";
+    const rogueBtn = $("toggle-rogue-btn");
+    rogueBtn.classList.toggle("active", state.injectHallucination);
+    const alertSvg = `<svg class="ico" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.2L14.2 13.2H1.8L8 2.2Z" stroke="currentColor" stroke-width="1.4" /><path d="M8 6.2V9.4M8 11.2V11.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" /></svg>`;
+    rogueBtn.innerHTML = state.injectHallucination
+      ? `${alertSvg}<span>Rogue Miner Injected — Restore Quorum</span>`
+      : `${alertSvg}<span>Inject Rogue Miner Hallucination</span>`;
 
     $("agree-raw").textContent = `${c.agreement_score_pct.toFixed(1)}%`;
     $("agree-quorum").textContent = `${c.quorum_agreement_pct.toFixed(1)}%`;
@@ -865,10 +956,10 @@
     stEl.textContent = c.status;
     stEl.className =
       c.status === "STRONG_CONSENSUS"
-        ? "status-badge badge-mint"
+        ? "status-stamp stamp-ok"
         : c.status === "QUORUM_WITH_OUTLIER_ISOLATED"
-        ? "status-badge badge-violet"
-        : "status-badge badge-danger";
+        ? "status-stamp stamp-warn"
+        : "status-stamp stamp-danger";
 
     $("shield-summary").textContent = c.shield_summary;
     $("final-synthesized-output").textContent = v.final_output;
@@ -879,23 +970,26 @@
         const cardCls = r.is_outlier ? "resp-card resp-outlier" : "resp-card resp-trusted";
         const modeTag =
           r.inference_mode === "LIVE_BYOK_ENDPOINT"
-            ? `<span class="tag tag-mint">LIVE BYOK</span>`
+            ? `<span class="tag tag-ok">LIVE BYOK</span>`
             : r.is_injected_rogue
             ? `<span class="tag tag-danger">INJECTED ROGUE</span>`
             : `<span class="tag tag-muted">SIMULATED SUBNET</span>`;
         const verdictTag = r.is_outlier
           ? `<span class="tag tag-danger">OUTLIER QUARANTINED</span>`
-          : `<span class="tag tag-mint">VERIFIED QUORUM</span>`;
+          : `<span class="tag tag-ok">VERIFIED QUORUM</span>`;
         const nums = (r.extracted_numbers || []).slice(0, 6).map((x) => `<span class="num-chip">${x}</span>`).join("");
+        const barW = Math.max(3, Math.min(100, r.peer_agreement_pct));
+        const barCol = r.is_outlier ? "#B91C1C" : "#0F766E";
         return `<div class="${cardCls}">
           <div class="resp-head">
-            <div><strong>${r.code} ${r.name}</strong> <span class="muted">(${r.polarity})</span></div>
+            <div><strong>${r.code} ${r.name}</strong> <span class="muted small mono">${r.polarity}</span></div>
             <div class="resp-tags">${modeTag}${verdictTag}</div>
           </div>
           <div class="resp-meter-row">
             <span>Peer Agreement</span>
-            <strong class="mono">${r.peer_agreement_pct.toFixed(1)}%</strong>
+            <strong class="mono tabular">${r.peer_agreement_pct.toFixed(1)}%</strong>
           </div>
+          <div class="resp-bar-track"><span class="resp-bar-fill" style="width:${barW}%;background:${barCol}"></span></div>
           <p class="resp-body">${escapeHtml(r.response_text)}</p>
           <div class="resp-nums"><span class="muted">Extracted Facts:</span> ${nums || "<span class='muted'>—</span>"}</div>
         </div>`;
@@ -914,14 +1008,31 @@
     $("receipt-prompt-sha").textContent = rec.body.prompt_sha256.slice(0, 32) + "...";
     $("receipt-output-sha").textContent = rec.body.output_sha256.slice(0, 32) + "...";
 
+    const checksEl = $("receipt-checks-list");
+    if (checksEl) {
+      const items = [
+        ["Schema", ver.checks.structure_valid],
+        ["Prompt SHA", ver.checks.prompt_hash_matches],
+        ["Output SHA", ver.checks.output_hash_matches],
+        ["Payload SHA", ver.checks.payload_hash_matches],
+        ["Domain Proof", ver.checks.receipt_hash_matches],
+      ];
+      checksEl.innerHTML = items
+        .map(
+          ([lbl, ok]) =>
+            `<div class="check-cell ${ok ? "check-cell-ok" : "check-cell-fail"}"><span class="check-lbl">${lbl}</span><span class="check-state">${ok ? "PASS" : "FAIL"}</span></div>`
+        )
+        .join("");
+    }
+
     const vBadge = $("receipt-verify-status");
     if (ver.valid) {
-      vBadge.className = "tag tag-mint";
-      vBadge.textContent = "✓ CRYPTOGRAPHICALLY VALID (5/5 CHECKS PASS)";
+      vBadge.className = "tag tag-ok";
+      vBadge.textContent = "VALID · 5/5 CHECKS PASS";
       $("receipt-verify-errors").textContent = "";
     } else {
       vBadge.className = "tag tag-danger";
-      vBadge.textContent = "✗ TAMPER DETECTED — RECEIPT REJECTED";
+      vBadge.textContent = "TAMPERED · RECEIPT REJECTED";
       $("receipt-verify-errors").textContent = ver.errors.join(" | ");
     }
   }
@@ -935,7 +1046,8 @@
     $("mkt-networks").textContent = fmtNum(ch.total_networks);
     $("mkt-total-tao").textContent = `${fmtNum(cat.summary.total_tracked_tao, 2)} τ`;
     $("mkt-total-uids").textContent = `${fmtNum(cat.summary.total_active_uids)} / ${fmtNum(cat.subnets.length * 256)}`;
-    $("mkt-fetched-at").textContent = `${cat.fetched_at_utc} (${cat.rpc_latency_ms}ms · ${cat.transport})`;
+    const shortTs = String(cat.fetched_at_utc || "").replace("T", " ").replace("Z", " UTC");
+    $("mkt-fetched-at").textContent = `${shortTs} · ${cat.rpc_latency_ms}ms (${cat.transport})`;
 
     $("marketplace-tbody").innerHTML = cat.subnets
       .map((s) => {
@@ -945,19 +1057,19 @@
         return `<tr>
           <td>
             <div class="mkt-sn-cell">
-              <span class="sn-dot" style="background:${s.color}"></span>
+              <span class="sn-swatch" style="background:${s.color}"></span>
               <div><strong>${s.code} · ${s.name}</strong><div class="muted small">${s.category}</div></div>
             </div>
           </td>
           <td>${mods}</td>
-          <td class="mono">${fmtNum(oc.subnet_tao, 2)} τ</td>
-          <td class="mono">${fmtNum(oc.subnet_alpha_in, 0)} α</td>
-          <td class="mono text-mint">${oc.alpha_spot_price_tao.toFixed(6)} τ/α</td>
-          <td class="mono">${oc.subnetwork_n}/${oc.max_allowed_uids}</td>
-          <td class="mono">${fmtNum(oc.subnet_volume_tao, 0)} τ</td>
-          <td class="mono">${oc.tempo_blocks} blk</td>
-          <td class="mono">$${rm.est_cost_per_1m_usd.toFixed(3)}</td>
-          <td class="mono">${rm.calibrated_latency_ms} ms</td>
+          <td class="num mono">${fmtNum(oc.subnet_tao, 2)} τ</td>
+          <td class="num mono">${fmtNum(oc.subnet_alpha_in, 0)} α</td>
+          <td class="num mono text-accent">${oc.alpha_spot_price_tao.toFixed(6)} τ/α</td>
+          <td class="num mono">${oc.subnetwork_n}/${oc.max_allowed_uids}</td>
+          <td class="num mono">${fmtNum(oc.subnet_volume_tao, 0)} τ</td>
+          <td class="num mono">${oc.tempo_blocks} blk</td>
+          <td class="num mono">$${rm.est_cost_per_1m_usd.toFixed(3)}</td>
+          <td class="num mono">${rm.calibrated_latency_ms} ms</td>
         </tr>`;
       })
       .join("");
@@ -1061,9 +1173,10 @@ const resp = await fetch("${gw}", {
   async function refreshLiveFinney(silent) {
     const btn = $("btn-refresh-finney");
     const mktBtn = $("btn-mkt-refresh");
+    const syncSvg = `<svg class="ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1M13.5 2.5V5.5H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" /></svg>`;
     btn.disabled = true;
     mktBtn.disabled = true;
-    btn.textContent = "Syncing Finney...";
+    btn.innerHTML = `${syncSvg}<span>Syncing...</span>`;
     $("rpc-status-log").textContent = "Querying wss://entrypoint-finney.opentensor.ai:443 via BigInt Twox128 + SCALE...";
 
     const fresh = await global.SubnetMeshLive.fetchLiveFinneyCatalog(9000);
@@ -1072,7 +1185,7 @@ const resp = await fetch("${gw}", {
 
     if (fresh.telemetry_source === "LIVE_FINNEY_SUBTENSOR_RPC") {
       $("rpc-status-log").textContent =
-        `✓ Live Finney block #${fmtNum(fresh.chain.block_number)} decoded via ${fresh.transport} in ${fresh.rpc_latency_ms}ms (${fresh.chain.finalized_hash.slice(0, 22)}...)`;
+        `SYNCED: Live Finney block #${fmtNum(fresh.chain.block_number)} decoded via ${fresh.transport} in ${fresh.rpc_latency_ms}ms (${fresh.chain.finalized_hash.slice(0, 22)}...)`;
     } else if (!silent) {
       $("rpc-status-log").textContent =
         `Using verified Finney snapshot #${fmtNum(fresh.chain.block_number)} (live browser RPC unavailable: ${fresh.fallback_reason || "offline"}).`;
@@ -1083,7 +1196,7 @@ const resp = await fetch("${gw}", {
 
     btn.disabled = false;
     mktBtn.disabled = false;
-    btn.textContent = "↻ Refresh Live Finney";
+    btn.innerHTML = `${syncSvg}<span>Sync Finney</span>`;
   }
 
   async function testLiveByokCall() {
@@ -1138,7 +1251,7 @@ const resp = await fetch("${gw}", {
       if (!content.trim()) throw new Error("Endpoint returned empty choices content.");
       state.byok.lastLiveOutput = content.trim();
       out.className = "byok-status status-ok";
-      out.textContent = `✓ Live BYOK response received & injected into Tab 2 Primary Subnet: "${content.trim().slice(0, 180)}..."`;
+      out.textContent = `OK: Live BYOK response received and injected into Consensus Primary Subnet: "${content.trim().slice(0, 180)}..."`;
       recomputeAll();
     } catch (err) {
       out.className = "byok-status status-err";
@@ -1215,8 +1328,8 @@ const resp = await fetch("${gw}", {
       const txt = JSON.stringify(state.activeReceipt, null, 2);
       try {
         await navigator.clipboard.writeText(txt);
-        $("btn-copy-receipt").textContent = "✓ Copied JSON";
-        setTimeout(() => ($("btn-copy-receipt").textContent = "Copy Receipt JSON"), 1600);
+        $("btn-copy-receipt").textContent = "Copied JSON";
+        setTimeout(() => ($("btn-copy-receipt").textContent = "Copy JSON"), 1600);
       } catch (_) {}
     });
 
@@ -1237,6 +1350,7 @@ const resp = await fetch("${gw}", {
         $("byok-model").value = btn.dataset.model;
         state.byok.endpointUrl = btn.dataset.url;
         state.byok.model = btn.dataset.model;
+        document.querySelectorAll(".gw-preset").forEach((b) => b.classList.toggle("active", b === btn));
         renderSdkCode();
       });
     });
@@ -1256,7 +1370,7 @@ const resp = await fetch("${gw}", {
       updateProvenancePills();
       renderSdkCode();
       out.className = "byok-status status-ok";
-      out.textContent = `✓ BYOK armed in RAM for ${state.byok.endpointUrl}. Click "Test Live Prompt Now" to send a live request.`;
+      out.textContent = `ARMED: BYOK active in RAM for ${state.byok.endpointUrl}. Click "Test Live Prompt" to send a live request.`;
     });
 
     $("btn-byok-test").addEventListener("click", testLiveByokCall);
@@ -1282,7 +1396,7 @@ const resp = await fetch("${gw}", {
     $("btn-copy-sdk").addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText($("sdk-code-pre").textContent);
-        $("btn-copy-sdk").textContent = "✓ Copied";
+        $("btn-copy-sdk").textContent = "Copied";
         setTimeout(() => ($("btn-copy-sdk").textContent = "Copy Snippet"), 1500);
       } catch (_) {}
     });

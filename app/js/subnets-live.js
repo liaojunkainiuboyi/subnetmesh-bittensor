@@ -29,7 +29,7 @@
       quality_tier: 96,
       centralized_benchmark: { name: "Frontier Reasoning API (o3/Opus tier)", cost_per_1m_usd: 15.0 },
       default_gateway: "https://api.apex.subnet1.example/v1/chat/completions",
-      color: "#8B5CF6",
+      color: "#4338CA",
     },
     4: {
       netuid: 4,
@@ -44,7 +44,7 @@
       quality_tier: 91,
       centralized_benchmark: { name: "GPT-4o / Sonnet Frontier API", cost_per_1m_usd: 7.5 },
       default_gateway: "https://api.targon.com/v1/chat/completions",
-      color: "#00F0B5",
+      color: "#0F766E",
     },
     8: {
       netuid: 8,
@@ -59,7 +59,7 @@
       quality_tier: 93,
       centralized_benchmark: { name: "Institutional Quant Signal API", cost_per_1m_usd: 12.0 },
       default_gateway: "https://api.taoshi.io/v1/signals",
-      color: "#38BDF8",
+      color: "#0369A1",
     },
     19: {
       netuid: 19,
@@ -74,7 +74,7 @@
       quality_tier: 90,
       centralized_benchmark: { name: "Centralized Vision-LLM API", cost_per_1m_usd: 9.0 },
       default_gateway: "https://api.nineteen.ai/v1/chat/completions",
-      color: "#F472B6",
+      color: "#9D174D",
     },
     64: {
       netuid: 64,
@@ -89,7 +89,7 @@
       quality_tier: 89,
       centralized_benchmark: { name: "Managed Cloud GPU / GPT-4o API", cost_per_1m_usd: 7.5 },
       default_gateway: "https://llm.chutes.ai/v1/chat/completions",
-      color: "#FBBF24",
+      color: "#B45309",
     },
   };
 
